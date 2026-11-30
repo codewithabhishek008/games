@@ -1,6 +1,5 @@
 import { games, badges } from "./data.js";
 import { getProfile, setNickname, setSound, updateBestScore, recordGame } from "./storage.js";
-import { playAchievementSound, startGame } from "./games.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -17,7 +16,9 @@ function cardTemplate(game) {
   return `<article class="game-card">
     <div class="game-card-art art-${game.color}" aria-hidden="true"><span>${game.icon}</span><b class="card-decoration">${game.decoration}</b></div>
     <div class="game-card-info"><div class="game-card-title-row"><h3>${game.title}</h3><span class="tag ${game.difficulty.toLowerCase()}">${game.difficulty}</span></div>
-    <p>${game.description}</p><div class="game-card-meta"><span class="tag">${game.category} · ${game.duration}</span><button class="play-card" data-play="${game.id}" aria-label="Play ${game.title}">Play <span aria-hidden="true">→</span></button></div></div>
+    <p>${game.description}</p><div class="game-card-meta"><span class="tag">${game.category} · ${game.duration}</span>${game.link
+      ? `<a class="play-card" href="${game.link}" aria-label="Play ${game.title}">Play <span aria-hidden="true">→</span></a>`
+      : `<button class="play-card" data-play="${game.id}" aria-label="Play ${game.title}">Play <span aria-hidden="true">→</span></button>`}</div></div>
   </article>`;
 }
 
@@ -127,6 +128,28 @@ function showToast(message, type = "") {
   window.setTimeout(() => toast.remove(), 3400);
 }
 
+let achievementAudio;
+function playAchievementSound() {
+  try {
+    achievementAudio ||= new AudioContext();
+    [780, 1040].forEach((frequency, index) => {
+      window.setTimeout(() => {
+        const oscillator = achievementAudio.createOscillator();
+        const gain = achievementAudio.createGain();
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.07, achievementAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, achievementAudio.currentTime + .14);
+        oscillator.connect(gain);
+        gain.connect(achievementAudio.destination);
+        oscillator.start();
+        oscillator.stop(achievementAudio.currentTime + .14);
+      }, index * 110);
+    });
+  } catch (error) {
+    console.warn("Achievement sound is unavailable.", error);
+  }
+}
+
 function celebrate() {
   const colors = ["#ff7468", "#ffd35d", "#8bd5b5", "#b9a7f3", "#f4a7b6", "#78b7e5"];
   const layer = $("#confetti-layer");
@@ -171,17 +194,10 @@ function openGame(gameId) {
   $("#game-content").innerHTML = "";
   $("#game-modal").classList.remove("hidden");
   document.body.style.overflow = "hidden";
-  if (currentGameCleanup) currentGameCleanup();
-  currentGameCleanup = startGame(game, {
-    root: $("#game-content"),
-    sound: () => getProfile().sound,
-    finish: result => {
-      refreshAfterGame(game, result);
-      celebrate();
-      showToast(`✨ +${result.score + (result.extraXp || 0)} XP earned!`);
-    },
-  });
-  $("#close-game").focus();
+  if (game.link) {
+    window.location.href = game.link;
+    return;
+  }
 }
 
 function closeGame() {
@@ -228,8 +244,7 @@ document.addEventListener("click", event => {
       if (getProfile().dailyClaim === new Date().toISOString().slice(0, 10)) {
         showToast("☀️ You’ve already finished today’s challenge. See you tomorrow!");
       } else {
-        showToast("🧩 Finish a game today to earn 25 bonus XP!");
-        openGame("memory");
+        window.location.href = "./memory-match/index.html";
       }
     }
   }
@@ -247,4 +262,5 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
 
 renderFeatured();
 renderCategoryFilters();
+renderLibrary();
 renderDashboard();

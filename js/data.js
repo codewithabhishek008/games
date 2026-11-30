@@ -1,10 +1,11 @@
 export const games = [
-  { id: "memory", title: "Memory Match", icon: "🧠", description: "Find the matching pairs and give your memory a workout.", category: "Brain", difficulty: "Easy", color: "lavender", decoration: "✦", duration: "2–4 min" },
-  { id: "math", title: "Math Challenge", icon: "🔢", description: "Solve playful number puzzles and become a math whiz.", category: "Math", difficulty: "Medium", color: "yellow", decoration: "+", duration: "2–3 min" },
-  { id: "words", title: "Word Builder", icon: "🔤", description: "Untangle mixed-up letters to discover a secret word.", category: "Words", difficulty: "Easy", color: "mint", decoration: "Aa", duration: "2–3 min" },
-  { id: "color", title: "Color Catch", icon: "🎨", description: "Catch the colorful targets before they zoom away.", category: "Arcade", difficulty: "Medium", color: "pink", decoration: "●", duration: "1 min" },
-  { id: "puzzle", title: "Number Puzzle", icon: "🧩", description: "Put the numbers in order to solve the sliding puzzle.", category: "Brain", difficulty: "Hard", color: "blue", decoration: "↗", duration: "2–5 min" },
-  { id: "animals", title: "Animal Quiz", icon: "🦁", description: "Meet amazing animals and learn something new.", category: "Nature", difficulty: "Easy", color: "orange", decoration: "♥", duration: "2 min" },
+  { id: "memory", title: "Memory Match", icon: "🧠", description: "Find the matching pairs and give your memory a workout.", category: "Brain", difficulty: "Easy", color: "lavender", decoration: "✦", duration: "2–4 min", link: "./memory-match/index.html" },
+  { id: "math", title: "Math Challenge", icon: "🔢", description: "Solve playful number puzzles and become a math whiz.", category: "Math", difficulty: "Medium", color: "yellow", decoration: "+", duration: "2–3 min", link: "./math-challenge/index.html" },
+  { id: "words", title: "Word Builder", icon: "🔤", description: "Untangle mixed-up letters to discover a secret word.", category: "Words", difficulty: "Easy", color: "mint", decoration: "Aa", duration: "2–3 min", link: "./word-builder/index.html" },
+  { id: "color", title: "Color Catch", icon: "🎨", description: "Catch the colorful targets before they zoom away.", category: "Arcade", difficulty: "Medium", color: "pink", decoration: "●", duration: "1 min", link: "./color-catch/index.html" },
+  { id: "puzzle", title: "Number Puzzle", icon: "🧩", description: "Put the numbers in order to solve the sliding puzzle.", category: "Brain", difficulty: "Hard", color: "blue", decoration: "↗", duration: "2–5 min", link: "./number-puzzle/index.html" },
+  { id: "animals", title: "Animal Quiz", icon: "🦁", description: "Meet amazing animals and learn something new.", category: "Nature", difficulty: "Easy", color: "orange", decoration: "♥", duration: "2 min", link: "./animal-quiz/index.html" },
+  { id: "tictactoe", title: "Tic Tac Toe", icon: "⭕", description: "Challenge a friend or outsmart a clever computer.", category: "Arcade", difficulty: "Medium", color: "lavender", decoration: "×", duration: "1–3 min", link: "./tic-tac-toe/index.html" },
 ];
 
 export const badges = [

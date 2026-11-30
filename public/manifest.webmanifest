@@ -1,0 +1,9 @@
+{
+  "name": "PlayPatch Preschool Learning",
+  "short_name": "PlayPatch",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#ff7468",
+  "icons": []
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ee">
+    <title>Tic Tac Toe — PlayPatch</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-page">
+      <header class="game-header">
+        <a class="back-button" href="../index.html" aria-label="Back to PlayPatch">← <span>PlayPatch</span></a>
+        <button class="icon-button" id="sound-button" type="button" aria-label="Mute sounds" title="Mute sounds">🔊</button>
+      </header>
+
+      <section class="game-layout" aria-labelledby="game-title">
+        <div class="game-info">
+          <span class="kicker">SMART LITTLE DUEL</span>
+          <h1 id="game-title">Tic Tac <span>Toe</span></h1>
+          <p>Three in a row wins! Play against the computer or share the board with a friend.</p>
+
+          <div class="mode-picker" aria-label="Game mode">
+            <button class="mode-button active" type="button" data-mode="computer" aria-pressed="true">🤖 <span>vs Computer</span></button>
+            <button class="mode-button" type="button" data-mode="friend" aria-pressed="false">👫 <span>2 Players</span></button>
+          </div>
+
+          <label class="difficulty" id="difficulty-wrap">Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+
+          <div class="scoreboard" aria-label="Scoreboard">
+            <div><span id="first-label">You</span><strong id="score-x">0</strong></div>
+            <div><span>Draw</span><strong id="score-draw">0</strong></div>
+            <div><span id="second-label">Computer</span><strong id="score-o">0</strong></div>
+          </div>
+
+          <button class="reset-button" id="reset-game" type="button">↻ Start a new round</button>
+        </div>
+
+        <div class="board-section">
+          <div class="turn-banner" id="turn-banner" aria-live="polite"><span class="turn-symbol">×</span><strong>Your turn</strong></div>
+          <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+            <button class="cell" type="button" role="gridcell" data-index="0" aria-label="Top left"></button>
+            <button class="cell" type="button" role="gridcell" data-index="1" aria-label="Top center"></button>
+            <button class="cell" type="button" role="gridcell" data-index="2" aria-label="Top right"></button>
+            <button class="cell" type="button" role="gridcell" data-index="3" aria-label="Middle left"></button>
+            <button class="cell" type="button" role="gridcell" data-index="4" aria-label="Middle center"></button>
+            <button class="cell" type="button" role="gridcell" data-index="5" aria-label="Middle right"></button>
+            <button class="cell" type="button" role="gridcell" data-index="6" aria-label="Bottom left"></button>
+            <button class="cell" type="button" role="gridcell" data-index="7" aria-label="Bottom center"></button>
+            <button class="cell" type="button" role="gridcell" data-index="8" aria-label="Bottom right"></button>
+          </div>
+          <p class="round-status" id="round-status">Choose a square to begin.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
