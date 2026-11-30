@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ee">
+    <meta name="description" content="A colorful collection of offline mini-games for curious kids.">
+    <title>PlayPatch — Little games, big discoveries</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to games</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="PlayPatch home">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span>playpatch<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="home">Home</button>
+          <button class="nav-link" data-view="library">Games</button>
+          <button class="nav-link" data-view="dashboard">My space</button>
+          <button class="nav-link" data-view="leaderboard">Leaderboard</button>
+        </nav>
+        <div class="top-actions">
+          <button class="sound-toggle icon-button" id="sound-toggle" aria-label="Turn sound off" title="Sound on">🔊</button>
+          <button class="profile-pill" id="profile-button" aria-label="Edit player nickname">
+            <span class="avatar">🦊</span><span id="player-name">Sunny</span><span class="edit-mark">⌄</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="view active" id="view-home" aria-labelledby="welcome-heading">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="sparkle">✦</span> YOUR LITTLE CORNER OF FUN</span>
+              <h1 id="welcome-heading">Big ideas start<br>with <span>play.</span></h1>
+              <p>Pick a game, try something new, and watch your cleverness grow. Your next adventure is just a tap away!</p>
+              <div class="hero-actions">
+                <button class="button button-primary" data-action="browse-games">Explore games <span aria-hidden="true">→</span></button>
+                <button class="button button-light" data-action="daily-challenge">✨ Today’s challenge</button>
+              </div>
+              <div class="hero-footnote"><span class="online-dot"></span> No sign-up. No internet needed. Just play!</div>
+            </div>
+            <div class="hero-art" aria-label="Illustration of a happy planet and stars">
+              <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+              <span class="planet">🌎</span><span class="floating-star star-a">✦</span>
+              <span class="floating-star star-b">✷</span><span class="floating-star star-c">✦</span>
+              <span class="tiny-planet">🪐</span><span class="hero-cloud">☁️</span>
+              <span class="hero-label">READY, SET, GROW!</span>
+            </div>
+            <span class="hero-squiggle" aria-hidden="true">〰</span>
+          </div>
+
+          <div class="welcome-strip">
+            <span class="welcome-emoji">👋</span>
+            <div><strong>Hey, <span data-player-name>Sunny</span>! Ready for a bright day?</strong><small>Every little try is a big win. Let’s make today count!</small></div>
+            <div class="streak-chip">🔥 <strong id="streak-count">0</strong><span>day streak</span></div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="section-kicker">PICK YOUR PLAY</span><h2>Featured games <span>🎮</span></h2></div>
+            <button class="text-link" data-action="browse-games">See all games <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="game-grid featured-grid" id="featured-games"></div>
+
+          <div class="home-bottom-grid">
+            <article class="daily-card">
+              <div class="daily-copy"><span class="section-kicker">A LITTLE DAILY MAGIC</span><h2>Today’s challenge <span>☀️</span></h2>
+                <p id="daily-copy">Play any game today to earn a little bonus XP!</p>
+                <button class="button button-dark" data-action="daily-challenge">Let’s do it <span aria-hidden="true">→</span></button>
+              </div>
+              <span class="daily-art" aria-hidden="true">🧩</span>
+              <span class="daily-spark">✦</span>
+            </article>
+            <article class="mini-stats">
+              <span class="section-kicker">YOUR LITTLE WINS</span><h2>Look at you go! <span>🌱</span></h2>
+              <div class="stat-row"><span class="stat-icon stat-xp">⚡</span><div><strong id="home-xp">0</strong><small>XP collected</small></div><span class="stat-arrow">↗</span></div>
+              <div class="stat-row"><span class="stat-icon stat-star">⭐</span><div><strong id="home-stars">0</strong><small>stars earned</small></div><span class="stat-arrow">↗</span></div>
+              <div class="stat-row"><span class="stat-icon stat-badge">🏅</span><div><strong id="home-badges">0</strong><small>badges unlocked</small></div><span class="stat-arrow">↗</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-library" aria-labelledby="library-title">
+          <div class="page-heading"><div><span class="section-kicker">YOUR NEXT ADVENTURE</span><h1 id="library-title">The game garden <span>🌼</span></h1><p>Choose a game that makes your brain bloom.</p></div><span class="heading-doodle" aria-hidden="true">✳</span></div>
+          <div class="library-tools">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Find your next favorite..." aria-label="Search games"></label>
+            <div class="filter-group" id="category-filters" aria-label="Filter by category"></div>
+            <label class="difficulty-select">Level
+              <select id="difficulty-filter" aria-label="Filter by difficulty">
+                <option value="all">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
+              </select>
+            </label>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+          <div class="game-grid library-grid" id="library-games"></div>
+          <div class="empty-state hidden" id="empty-games"><span>🔎</span><h2>No games found</h2><p>Try a different search or category.</p></div>
+        </section>
+
+        <section class="view" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-heading"><div><span class="section-kicker">YOUR VERY OWN WIN WALL</span><h1 id="dashboard-title">My space <span>🚀</span></h1><p>Look at everything you’ve learned, earned, and explored!</p></div><button class="button button-light edit-name" data-action="edit-name">✏️ Change my name</button></div>
+          <div class="level-card">
+            <div class="level-avatar">🦊</div><div class="level-main"><div class="level-title"><strong>Level <span id="level-number">1</span> explorer</strong><span id="xp-progress-label">0 / 100 XP</span></div><div class="progress-track"><span id="xp-progress"></span></div><small id="level-next">100 XP to your next level</small></div>
+            <div class="level-total"><strong id="dash-xp">0</strong><span>total XP</span></div>
+          </div>
+          <div class="dashboard-stats">
+            <article class="dashboard-stat lavender"><span>🎯</span><div><strong id="dash-games">0</strong><small>games played</small></div></article>
+            <article class="dashboard-stat yellow"><span>⭐</span><div><strong id="dash-stars">0</strong><small>stars earned</small></div></article>
+            <article class="dashboard-stat pink"><span>🏅</span><div><strong id="dash-badges">0</strong><small>badges unlocked</small></div></article>
+            <article class="dashboard-stat mint"><span>🔥</span><div><strong id="dash-streak">0</strong><small>day streak</small></div></article>
+          </div>
+          <div class="dashboard-columns">
+            <article class="panel-card"><div class="panel-heading"><div><span class="section-kicker">KEEP IT UP</span><h2>Your progress</h2></div><span class="panel-emoji">🌈</span></div><div id="progress-list" class="progress-list"></div></article>
+            <article class="panel-card"><div class="panel-heading"><div><span class="section-kicker">FRESH FROM THE GARDEN</span><h2>Recent games</h2></div><span class="panel-emoji">🕹️</span></div><div id="recent-history" class="recent-list"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-achievements" aria-labelledby="achievement-title">
+          <div class="page-heading"><div><span class="section-kicker">CELEBRATE EVERY STEP</span><h1 id="achievement-title">Badge garden <span>🏆</span></h1><p>Every badge is a little reminder of what you can do.</p></div><div class="badge-total"><strong id="achievement-count">0</strong><span>of 8 badges</span></div></div>
+          <div class="badge-grid" id="badge-grid"></div>
+        </section>
+
+        <section class="view" id="view-leaderboard" aria-labelledby="leaderboard-title">
+          <div class="page-heading"><div><span class="section-kicker">A FRIENDLY LITTLE CHALLENGE</span><h1 id="leaderboard-title">Local high scores <span>🏁</span></h1><p>Your best results, saved on this device. No accounts, no internet!</p></div><span class="heading-doodle" aria-hidden="true">✦</span></div>
+          <div class="leaderboard-card">
+            <div class="leaderboard-toolbar"><div><span class="section-kicker">BEST BY GAME</span><h2>Leaderboard</h2></div><label class="sort-select">Sort by <select id="leaderboard-sort"><option value="score">Best score</option><option value="stars">Stars</option><option value="levels">Levels completed</option></select></label></div>
+            <div class="leaderboard-head"><span>GAME</span><span>LEVELS</span><span>STARS</span><span>BEST SCORE</span></div>
+            <div id="leaderboard-list"></div>
+            <p class="local-note">🔒 Scores and nicknames stay right here in your browser.</p>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">✿</span><span>playpatch<span class="brand-period">.</span></span></a><span>Made for curious minds & happy hearts <span aria-hidden="true">♡</span></span><button class="footer-link" data-view="achievements">My badges</button></footer>
+    </div>
+
+    <div class="modal-backdrop hidden" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <div class="game-dialog">
+        <div class="game-dialog-head"><button class="icon-button close-game" id="close-game" aria-label="Close game">←</button><div class="game-dialog-title"><span id="game-icon">🎮</span><div><h2 id="game-title">Game</h2><span id="game-subtitle">Let’s play!</span></div></div><button class="icon-button modal-sound" id="modal-sound" aria-label="Toggle sound">🔊</button></div>
+        <div id="game-content" class="game-content"></div>
+      </div>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  </body>
+</html>
