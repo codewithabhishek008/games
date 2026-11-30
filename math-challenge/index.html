@@ -28,7 +28,7 @@
         <div class="hero-card">
           <div class="hero-copy">
             <span class="eyebrow">BIG BRAIN ENERGY</span>
-            <h1 id="page-title">Math <em>Challenge!</em></h1>
+            <h1 id="page-title" tabindex="-1">Math <em>Challenge!</em></h1>
             <p>Pick a mode, warm up your brain, and earn stars for every little win.</p>
             <div class="hero-mascots" aria-hidden="true"><span>🦊</span><span>🔢</span><span>🐼</span></div>
           </div>
@@ -79,10 +79,10 @@
         <div class="home-grid">
           <section class="progress-panel" aria-labelledby="progress-title">
             <div class="section-heading"><div><span class="eyebrow">YOUR MATH JOURNEY</span><h2 id="progress-title">Growing brains</h2></div><span class="level-pill" id="home-level">Level 1</span></div>
-            <div class="level-row"><span id="xp-label">0 / 100 XP</span><progress id="xp-progress" max="100" value="0">0%</progress><span id="xp-total">0 total XP</span></div>
+            <div class="level-row"><span id="xp-label">0 / 100 XP</span><progress id="xp-progress" aria-label="Experience points towards next level" max="100" value="0">0%</progress><span id="xp-total">0 total XP</span></div>
             <div class="daily-goal">
               <div><strong>Daily practice goal</strong><span id="daily-goal-label">0 / 5 correct today</span></div>
-              <progress id="daily-progress" max="5" value="0">0%</progress>
+              <progress id="daily-progress" aria-label="Daily correct answer goal" max="5" value="0">0%</progress>
             </div>
             <div class="achievements-heading"><strong>Achievement badges</strong><span id="badge-count">0 earned</span></div>
             <div class="badge-list" id="badge-list"></div>
@@ -118,7 +118,7 @@
 
         <div class="session-progress">
           <div class="progress-label"><span id="question-position">Question 1 / 10</span><span id="timer-label">Time: 0:00</span></div>
-          <progress id="round-progress" max="10" value="0">0%</progress>
+          <progress id="round-progress" aria-label="Game progress" max="10" value="0">0%</progress>
         </div>
 
         <div class="stats-grid" aria-label="Current game statistics">
@@ -134,7 +134,7 @@
 
         <div class="level-tracker">
           <div><span class="avatar-chip" id="game-avatar">🦊</span><span><strong id="level-value">Level 1</strong><small id="level-xp-label">0 / 100 XP to next level</small></span></div>
-          <progress id="level-progress" max="100" value="0">0%</progress>
+          <progress id="level-progress" aria-label="Experience points to next level" max="100" value="0">0%</progress>
           <span class="xp-chip">✨ <strong id="session-xp">0</strong> XP</span>
         </div>
 

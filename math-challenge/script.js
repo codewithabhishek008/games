@@ -658,7 +658,7 @@
     elements.roundProgress.value = 0;
     showScreen(elements.gameScreen);
     displayQuestion();
-    game.timerId = window.setInterval(updateClock, 250);
+    game.timerId = window.setInterval(updateClock, 1000);
   }
 
   function answerQuestion(answer) {
@@ -1107,6 +1107,7 @@
   game.mode = progress.selectedMode;
   game.difficulty = progress.selectedDifficulty;
   elements.playerName.value = progress.playerName;
+  elements.soundToggle.setAttribute("aria-pressed", "false");
   applyTheme();
   bindEvents();
   updateHome();
