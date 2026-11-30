@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { games } from "../data/games";
 import { completeGame } from "../storage/profile";
@@ -27,6 +27,9 @@ export default function GamePlay() {
   const [selected, setSelected] = useState(null);
   const [finished, setFinished] = useState(false);
   const [memoryVisible, setMemoryVisible] = useState(template === 2);
+  const [unlockedBadges, setUnlockedBadges] = useState([]);
+  const [streakReward, setStreakReward] = useState(0);
+  const startedAt = useRef(Date.now());
   const target = items[round % items.length];
   const distractors = useMemo(() => {
     const others = items.filter(item => item !== target);
@@ -87,7 +90,13 @@ export default function GamePlay() {
       const finalScore = score + (selected?.answer ? 20 : 0);
       const correct = correctCount + (selected?.answer ? 1 : 0);
       const stars = correct >= 4 ? 3 : correct >= 2 ? 2 : 1;
-      completeGame(game, { score: finalScore, stars });
+      const progress = completeGame(game, {
+        score: finalScore,
+        stars,
+        minutesPlayed: Math.ceil((Date.now() - startedAt.current) / 60000),
+      });
+      setUnlockedBadges(progress.newBadges);
+      setStreakReward(progress.streakReward);
       setScore(finalScore);
       setFinished(true);
     } else {
@@ -100,11 +109,14 @@ export default function GamePlay() {
     setScore(0);
     setSelected(null);
     setFinished(false);
+    setUnlockedBadges([]);
+    setStreakReward(0);
+    startedAt.current = Date.now();
   }
 
   if (finished) {
     const stars = correctCount >= 4 ? 3 : correctCount >= 2 ? 2 : 1;
-    return <div className="game-page"><Link className="back-link" to="/games">← Games</Link><section className="finish-card"><span className="finish-mascot">🏆</span><h1>Lovely work!</h1><p>You practiced {game.name}.</p><div className="finish-stars">{"⭐".repeat(stars)}</div><button className="primary-button" onClick={replay}>Play again</button></section></div>;
+    return <div className="game-page"><Link className="back-link" to="/games">← Games</Link><section className="finish-card"><span className="finish-mascot">🏆</span><h1>Lovely work!</h1><p>You practiced {game.name}.</p><div className="finish-stars">{"⭐".repeat(stars)}</div><p>+{score} XP · +{stars * 2 + streakReward} coins</p>{unlockedBadges.length > 0 && <p className="badge-unlock">🏅 New badge unlocked!</p>}<button className="primary-button" onClick={replay}>Play again</button></section></div>;
   }
 
   return (

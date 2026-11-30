@@ -6,11 +6,14 @@ import { useTheme } from "../context/ThemeContext";
 
 export function Achievements() {
   const profile = getProfile();
+  const categoriesPlayed = categories.filter(category =>
+    profile.gamesPlayed.some(id => id.startsWith(category.id)),
+  ).length;
   const badges = [
     ["First Steps","👟","Finish your first game","Bronze",profile.completed >= 1],
     ["Curious Mind","🧠","Try three different games","Bronze",profile.gamesPlayed.length >= 3],
     ["Star Collector","⭐","Collect 10 stars","Silver",profile.stars >= 10],
-    ["Garden Explorer","🌷","Try every learning category","Silver",profile.gamesPlayed.length >= 10],
+    ["Garden Explorer","🌷","Try six games or explore every category","Silver",profile.gamesPlayed.length >= 6 || categoriesPlayed >= categories.length],
     ["High Five","🙌","Finish five games","Gold",profile.completed >= 5],
     ["Bright Spark","💡","Earn 500 XP","Gold",profile.xp >= 500],
     ["Streak Star","🔥","Play three days in a row","Platinum",profile.streak >= 3],
@@ -49,7 +52,8 @@ export function ParentDashboard() {
   }), [profile.history]);
   return <div className="page"><div className="page-heading"><div><span className="eyebrow">GROWN-UP VIEW</span><h1>Parent dashboard <span>🌱</span></h1></div></div>
     <div className="parent-stats"><article><strong>{profile.completed}</strong><span>Games played</span></article><article><strong>{categoriesDone}</strong><span>Categories tried</span></article><article><strong>{profile.timePlayedMinutes || 0} min</strong><span>Total play time</span></article><article><strong>{profile.streak || 0}</strong><span>Day streak</span></article></div>
-    <div className="parent-columns"><section className="panel"><h2>Weekly progress</h2><p>{week.reduce((sum,day)=>sum+day.count,0)} games completed in the last seven days.</p><div className="week-bars">{week.map((day,index)=><span key={`${day.label}-${index}`}><i style={{height:`${Math.max(4,day.count*18)}px`}} /><small>{day.label}</small></span>)}</div></section><section className="panel"><h2>Learning recommendation</h2><p>{profile.gamesPlayed?.length ? "Keep mixing activities across colors, shapes and numbers." : "Start with Colors or Shapes for short, confidence-building sessions."}</p><label>Child name<input value={nickname} maxLength="16" onChange={event=>setName(event.target.value)} /></label><button className="primary-button" onClick={()=>setNickname(nickname)}>Save name</button></section></div></div>;
+    <div className="parent-columns"><section className="panel"><h2>Weekly progress</h2><p>{week.reduce((sum,day)=>sum+day.count,0)} games completed in the last seven days.</p><div className="week-bars">{week.map((day,index)=><span key={`${day.label}-${index}`}><i style={{height:`${Math.max(4,day.count*18)}px`}} /><small>{day.label}</small></span>)}</div></section><section className="panel"><h2>Learning recommendation</h2><p>{profile.gamesPlayed?.length ? "Keep mixing activities across colors, shapes and numbers." : "Start with Colors or Shapes for short, confidence-building sessions."}</p><label>Child name<input value={nickname} maxLength="16" onChange={event=>setName(event.target.value)} /></label><button className="primary-button" onClick={()=>setNickname(nickname)}>Save name</button></section></div>
+    <section className="panel recent-panel"><h2>Recent learning activity</h2>{profile.history.length ? profile.history.slice(0,5).map((entry,index)=><div className="leader-row" key={`${entry.gameId}-${entry.date}-${index}`}><strong>{entry.icon} {entry.title}</strong><span>{entry.category || "Classic"}</span><b>{entry.stars} ⭐</b></div>) : <p>Recent games will appear here after the first activity.</p>}</section></div>;
 }
 
 export function Progress() {
@@ -59,7 +63,8 @@ export function Progress() {
 
 export function Rewards() {
   const profile=getProfile();
-  return <div className="page"><div className="page-heading"><div><span className="eyebrow">TROPHY CABINET</span><h1>Rewards <span>🪙</span></h1></div></div><div className="reward-summary"><article><span>⭐</span><strong>{profile.stars}</strong><small>Stars</small></article><article><span>🪙</span><strong>{profile.coins}</strong><small>Coins</small></article><article><span>⚡</span><strong>{profile.xp}</strong><small>XP</small></article></div></div>;
+  const level = Math.floor(profile.xp / 100) + 1;
+  return <div className="page"><div className="page-heading"><div><span className="eyebrow">TROPHY CABINET</span><h1>Rewards <span>🪙</span></h1></div></div><div className="reward-summary"><article><span>⭐</span><strong>{profile.stars}</strong><small>Stars</small></article><article><span>🪙</span><strong>{profile.coins}</strong><small>Coins</small></article><article><span>⚡</span><strong>{profile.xp}</strong><small>XP · Level {level}</small></article></div></div>;
 }
 
 export function LearningPath() {
@@ -80,7 +85,8 @@ export function Leaderboard() {
   const [sort,setSort]=useState("score");
   const rows=Object.entries(profile.scores||{}).map(([id,score])=>{
     const history=(profile.history||[]).filter(entry=>entry.gameId===id);
-    return {name:games.find(game=>game.id===id)?.name||id,score,stars:history.reduce((sum,entry)=>sum+entry.stars,0),levels:history.length};
+    const classicNames={memory:"Memory Match",math:"Math Challenge",words:"Word Builder",color:"Color Catch",puzzle:"Number Puzzle",animals:"Animal Quiz",tictactoe:"Tic Tac Toe"};
+    return {name:games.find(game=>game.id===id)?.name||classicNames[id]||id,score,stars:history.reduce((sum,entry)=>sum+entry.stars,0),levels:history.length};
   }).sort((a,b)=>b[sort]-a[sort]).slice(0,10);
   return <div className="page"><div className="page-heading"><div><span className="eyebrow">YOUR BEST MOMENTS</span><h1>My leaderboard <span>🏁</span></h1></div><label className="sort-label">Sort by <select value={sort} onChange={event=>setSort(event.target.value)}><option value="score">Score</option><option value="stars">Stars</option><option value="levels">Levels</option></select></label></div><div className="leaderboard"><div className="leader-head"><span>Game</span><span>Rounds</span><span>Stars</span><span>Best score</span></div>{rows.length?rows.map((row,index)=><div className="leader-row" key={row.name}><strong>{index+1}. {row.name}</strong><span>{row.levels}</span><span>{row.stars} ⭐</span><b>{row.score}</b></div>):<p>Finish a game to add your first score.</p>}</div></div>;
 }

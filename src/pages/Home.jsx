@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { categories, games } from "../data/games";
+import { categories } from "../data/games";
 import { getProfile } from "../storage/profile";
 
 export default function Home() {

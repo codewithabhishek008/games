@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { categories, classicGames, games } from "../data/games";
 
@@ -7,6 +7,7 @@ export default function Games() {
   const initial = params.get("category") || "all";
   const [category, setCategory] = useState(initial);
   const [query, setQuery] = useState("");
+  useEffect(() => setCategory(initial), [initial]);
   const filtered = useMemo(() => games.filter(game =>
     (category === "all" || game.categoryId === category) &&
     game.name.toLowerCase().includes(query.toLowerCase()),

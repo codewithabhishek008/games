@@ -35,14 +35,16 @@ export function completeGame(game, result) {
   const profile = getProfile();
   const date = new Date().toISOString().slice(0, 10);
   const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const isNewDay = profile.lastPlayed !== date;
   profile.streak = profile.lastPlayed === date ? profile.streak :
     profile.lastPlayed === yesterday ? profile.streak + 1 : 1;
   profile.lastPlayed = date;
   profile.completed += 1;
   profile.xp += result.score;
   profile.stars += result.stars;
-  profile.coins += result.coins || result.stars * 2;
-  profile.timePlayedMinutes += 1;
+  const streakReward = isNewDay && profile.streak > 0 && profile.streak % 3 === 0 ? 10 : 0;
+  profile.coins += result.coins || result.stars * 2 + streakReward;
+  profile.timePlayedMinutes += Math.max(1, Math.round(result.minutesPlayed || 1));
   profile.gamesPlayed = Array.isArray(profile.gamesPlayed) ? profile.gamesPlayed : [];
   if (!profile.gamesPlayed.includes(game.id)) profile.gamesPlayed.push(game.id);
   profile.history = Array.isArray(profile.history) ? profile.history : [];
@@ -53,6 +55,20 @@ export function completeGame(game, result) {
   profile.history = profile.history.slice(0, 100);
   profile.scores = profile.scores || {};
   profile.scores[game.id] = Math.max(profile.scores[game.id] || 0, result.score);
+  const categoryCount = new Set(profile.gamesPlayed.map(id => id.split("-")[0])).size;
+  const badgeRules = [
+    ["first-game", profile.completed >= 1],
+    ["curious-mind", profile.gamesPlayed.length >= 3],
+    ["star-collector", profile.stars >= 10],
+    ["game-garden", categoryCount >= 10],
+    ["high-five", profile.completed >= 5],
+    ["bright-spark", profile.xp >= 500],
+    ["streak-star", profile.streak >= 3],
+    ["super-player", profile.completed >= 20],
+  ];
+  profile.badges = Array.isArray(profile.badges) ? profile.badges : [];
+  const newBadges = badgeRules.filter(([id, unlocked]) => unlocked && !profile.badges.includes(id)).map(([id]) => id);
+  profile.badges.push(...newBadges);
   saveProfile(profile);
-  return profile;
+  return { ...profile, newBadges, streakReward };
 }
