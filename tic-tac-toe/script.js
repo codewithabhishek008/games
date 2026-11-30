@@ -7,6 +7,8 @@ const difficultySelect = document.querySelector("#difficulty");
 const difficultyWrap = document.querySelector("#difficulty-wrap");
 const resetButton = document.querySelector("#reset-game");
 const soundButton = document.querySelector("#sound-button");
+const moveCountElement = document.querySelector("#move-count");
+const roundTimerElement = document.querySelector("#round-timer");
 const STORAGE_KEY = "playpatch.tictactoe.v1";
 const PORTAL_STORAGE_KEY = "playpatch.save.v1";
 
@@ -23,6 +25,9 @@ let gameOver = false;
 let computerThinking = false;
 let audioContext = null;
 let scores = loadState();
+let moveCount = 0;
+let roundStartedAt = null;
+let timerInterval = null;
 
 function loadState() {
   try {
@@ -45,36 +50,37 @@ function saveState() {
   } catch (error) {
     console.error("Could not save Tic Tac Toe progress.", error);
   }
+}
 
-  function syncPortalProgress(result) {
-    try {
-      const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
-      const base = {
-        nickname: "Sunny", xp: 0, stars: 0, completed: 0, gamesPlayed: [],
-        history: [], badges: [], streak: 0, lastPlayed: "", dailyClaim: "",
-        sound: true, scores: {},
-      };
-      const profile = raw ? { ...base, ...JSON.parse(raw) } : base;
-      const date = new Date().toISOString().slice(0, 10);
-      const stars = result.winner === "draw" ? 1 : 3;
-      const score = result.winner === "draw" ? 30 : 60;
-      profile.completed = (Number(profile.completed) || 0) + 1;
-      profile.xp = (Number(profile.xp) || 0) + score;
-      profile.stars = (Number(profile.stars) || 0) + stars;
-      profile.gamesPlayed = Array.isArray(profile.gamesPlayed) ? profile.gamesPlayed : [];
-      if (!profile.gamesPlayed.includes("tictactoe")) profile.gamesPlayed.push("tictactoe");
-      profile.history = Array.isArray(profile.history) ? profile.history : [];
-      profile.history.unshift({
-        gameId: "tictactoe", title: "Tic Tac Toe", icon: "⭕", score, stars, date,
-      });
-      profile.history = profile.history.slice(0, 30);
-      profile.scores = profile.scores && typeof profile.scores === "object" ? profile.scores : {};
-      profile.scores.tictactoe = Math.max(Number(profile.scores.tictactoe) || 0, score);
-      profile.lastPlayed = date;
-      localStorage.setItem(PORTAL_STORAGE_KEY, JSON.stringify(profile));
-    } catch (error) {
-      console.error("Could not sync Tic Tac Toe progress with PlayPatch.", error);
-    }
+function syncPortalProgress(result) {
+  try {
+    const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
+    const base = {
+      nickname: "Sunny", xp: 0, stars: 0, completed: 0, gamesPlayed: [],
+      history: [], badges: [], streak: 0, lastPlayed: "", dailyClaim: "",
+      sound: true, scores: {},
+    };
+    const profile = raw ? { ...base, ...JSON.parse(raw) } : base;
+    const date = new Date().toISOString().slice(0, 10);
+    const stars = result.winner === "draw" ? 1 : 3;
+    const score = result.winner === "draw" ? 30 : 60;
+    profile.completed = (Number(profile.completed) || 0) + 1;
+    profile.xp = (Number(profile.xp) || 0) + score;
+    profile.stars = (Number(profile.stars) || 0) + stars;
+    profile.gamesPlayed = Array.isArray(profile.gamesPlayed) ? profile.gamesPlayed : [];
+    if (!profile.gamesPlayed.includes("tictactoe")) profile.gamesPlayed.push("tictactoe");
+    profile.history = Array.isArray(profile.history) ? profile.history : [];
+    profile.history.unshift({
+      gameId: "tictactoe", title: "Tic Tac Toe", icon: "⭕", score, stars, date,
+    });
+    profile.history = profile.history.slice(0, 30);
+    profile.scores = profile.scores && typeof profile.scores === "object" ? profile.scores : {};
+    profile.scores.tictactoe = Math.max(Number(profile.scores.tictactoe) || 0, score);
+    profile.lastPlayed = date;
+    localStorage.setItem(PORTAL_STORAGE_KEY, JSON.stringify(profile));
+    window.dispatchEvent(new Event("playpatch-profile-update"));
+  } catch (error) {
+    console.error("Could not sync Tic Tac Toe progress with PlayPatch.", error);
   }
 }
 
@@ -104,6 +110,40 @@ function updateScoreboard() {
   document.querySelector("#score-draw").textContent = scores.draw;
   soundButton.textContent = scores.sound ? "🔊" : "🔇";
   soundButton.setAttribute("aria-label", scores.sound ? "Mute sounds" : "Turn on sounds");
+}
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function updateRoundStats() {
+  moveCountElement.textContent = moveCount;
+  const elapsedSeconds = roundStartedAt === null
+    ? 0
+    : Math.floor((Date.now() - roundStartedAt) / 1000);
+  roundTimerElement.textContent = formatTime(elapsedSeconds);
+}
+
+function recordMove() {
+  if (roundStartedAt === null) {
+    roundStartedAt = Date.now();
+    timerInterval = window.setInterval(updateRoundStats, 1000);
+  }
+  moveCount += 1;
+  updateRoundStats();
+}
+
+function stopRoundTimer() {
+  if (timerInterval !== null) {
+    window.clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  if (roundStartedAt !== null) {
+    const elapsedSeconds = Math.floor((Date.now() - roundStartedAt) / 1000);
+    roundTimerElement.textContent = formatTime(elapsedSeconds);
+  }
+  roundStartedAt = null;
 }
 
 function setTurnBanner() {
@@ -138,12 +178,14 @@ function makeMove(index, player) {
   cell.className = `cell ${player.toLowerCase()}`;
   cell.setAttribute("aria-label", `${cell.getAttribute("aria-label")}, ${player === "X" ? "X" : "O"}`);
   cell.disabled = true;
+  recordMove();
   playTone(player === "X" ? 560 : 440);
   return true;
 }
 
 function finishResult(result) {
   gameOver = true;
+  stopRoundTimer();
   cells.forEach(cell => { cell.disabled = true; });
   if (result.winner === "draw") {
     scores.draw += 1;
@@ -261,6 +303,9 @@ function computerTurn() {
 }
 
 function resetRound() {
+  stopRoundTimer();
+  moveCount = 0;
+  updateRoundStats();
   board = Array(9).fill("");
   currentPlayer = "X";
   gameOver = false;

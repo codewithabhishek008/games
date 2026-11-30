@@ -39,6 +39,11 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 .scoreboard div:last-child { border-right: 0; }
 .scoreboard span { color: var(--muted); font-size: 9px; font-weight: 800; }
 .scoreboard strong { font-size: 20px; }
+.round-stats { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 390px; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.round-stats div { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 12px; border-right: 1px solid var(--line); }
+.round-stats div:last-child { border-right: 0; }
+.round-stats span { color: var(--muted); font-size: 10px; font-weight: 800; }
+.round-stats strong { font-size: 13px; font-variant-numeric: tabular-nums; }
 .reset-button { min-height: 43px; padding: 0 15px; border: 0; border-radius: 12px; background: var(--ink); color: white; font-size: 11px; font-weight: 900; cursor: pointer; transition: transform .18s, box-shadow .18s; }
 .reset-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(38 50 56 / 14%); }
 .board-section { display: grid; justify-items: center; }
@@ -61,7 +66,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   .game-info { text-align: center; }
   .game-info h1 { font-size: 43px; letter-spacing: -3px; }
   .game-info > p { max-width: 480px; margin-right: auto; margin-left: auto; font-size: 12px; }
-  .mode-picker, .difficulty, .scoreboard { margin-right: auto; margin-left: auto; }
+  .mode-picker, .difficulty, .scoreboard, .round-stats { margin-right: auto; margin-left: auto; }
   .board { width: min(430px, calc(100vw - 36px)); border-radius: 22px; }
   .cell { border-radius: 14px; font-size: clamp(48px, 16vw, 76px); }
   .reset-button { margin-top: 1px; }

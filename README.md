@@ -34,6 +34,7 @@ The generated `dist/` folder is a fully static site.
 - `src/context/ThemeContext.jsx`: light/dark theme and high-contrast state
 - `src/data/games.js`: 101-game catalog
 - `src/pages/GamePlay.jsx`: reusable category-aware activity engine
+- `src/pages/ClassicTicTacToe.jsx`: app-integrated classic game and profile rewards
 - `src/storage/profile.js`: Local Storage profile, XP, coins, stars, streak, and history
 - `src/pages/`: Home, library, achievements, daily, parent, progress, rewards, learning path, settings, offline, and leaderboard
 

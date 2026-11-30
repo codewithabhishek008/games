@@ -6,6 +6,7 @@ import Games from "./pages/Games";
 import { Achievements, Daily, ParentDashboard, Progress, Rewards, LearningPath, Settings, Offline, Leaderboard } from "./pages/OtherPages";
 
 const GamePlay = lazy(() => import("./pages/GamePlay"));
+const ClassicTicTacToe = lazy(() => import("./pages/ClassicTicTacToe"));
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/games" element={<Games />} />
           <Route path="/play/:slug" element={<GamePlay />} />
+          <Route path="/classic/tic-tac-toe" element={<ClassicTicTacToe />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/daily" element={<Daily />} />
           <Route path="/parent" element={<ParentDashboard />} />
